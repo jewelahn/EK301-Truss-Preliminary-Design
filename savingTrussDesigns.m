@@ -158,3 +158,118 @@ L(j+4, 1) = 37.15; % 30 ounces loaded onto joint 4
 
 % saving variables
 save("prelimDesign2.mat", "j", "x", "M", "C", "S_x", "S_y", "X", "Y", "L");
+
+%% Finalizing Truss Designs
+%% Design 1
+j = 7; % joints
+x = 3; % support forces
+M = 2*j - x; % members
+
+% connection matrix
+C = [1 1 0 0 0 0 0 0 0 0 0; % 1
+     1 0 1 1 1 0 0 0 0 0 0; % 2
+     0 1 1 0 0 1 0 0 0 0 0; % 3
+     0 0 0 0 1 1 1 0 1 0 1; % 4
+     0 0 0 1 0 0 1 1 0 0 0; % 5
+     0 0 0 0 0 0 0 1 1 1 0; % 6
+     0 0 0 0 0 0 0 0 0 1 1]; % 7
+
+% support forces
+% s_x
+S_x = zeros(j, x);
+S_x(1, 1) = 1;
+
+% s_y
+S_y = zeros(j, x);
+S_y(1, 2) = 1;
+S_y(7, 3) = 1;
+
+% coordinates
+% x  1  2   3  4  5    6     7
+X = [0 8.5 8.5 17 17 26.10 29.96];
+
+% y  1   2   3 4  5     6   7
+Y = [0 9.836 0 1 12.3 10.28 0];
+
+% load matrix
+L = zeros(2*j, 1);
+L(j + 4, 1) = 30; % ounces
+
+% saving variables
+save("finalizingDesign1.mat", "j", "x", "M", "C", "S_x", "S_y", "X", "Y", "L");
+
+%% Design 2
+j = 7; % joints
+x = 3; % support forces
+M = 2*j - x; % members
+
+% connection matrix
+C = [1 1 0 0 0 0 0 0 0 0 0; % 1
+     1 0 1 1 0 0 0 0 0 0 0; % 2
+     0 1 1 0 1 1 0 0 0 0 0; % 3
+     0 0 0 0 0 1 1 1 0 0 0; % 4
+     0 0 0 1 1 0 1 0 1 1 0; % 5
+     0 0 0 0 0 0 0 1 1 0 1; % 6
+     0 0 0 0 0 0 0 0 0 1 1]; % 7
+
+% support forces
+% s_x
+S_x = zeros(j, x);
+S_x(1, 1) = 1;
+
+% s_y
+S_y = zeros(j, x);
+S_y(1, 2) = 1;
+S_y(7, 3) = 1;
+
+% coordinates
+% x  1   2    3     4      5      6     7
+X = [0 10.30 8.89 19.195 19.195 26.92 31.34];
+
+% y  1 2   3    4    5   6   7
+Y = [0 0 9.48 13.03 1.5 8.41 0];
+
+% load matrix
+L = zeros(2*j, 1);
+L(j + 5, 1) = 30; % ounces
+
+% saving variables
+save("finalizingDesign2.mat", "j", "x", "M", "C", "S_x", "S_y", "X", "Y", "L");
+
+%% Design 3
+j = 7; % joints
+x = 3; % support forces
+M = 2*j - x; % members
+
+% connection matrix
+C = [1 1 0 0 0 0 0 0 0 0 0; % 1
+     1 0 1 1 0 0 0 0 0 0 0; % 2
+     0 1 1 0 1 1 0 0 0 0 0; % 3
+     0 0 0 0 0 1 1 1 0 0 0; % 4
+     0 0 0 1 1 0 1 0 1 1 0; % 5
+     0 0 0 0 0 0 0 1 1 0 1; % 6
+     0 0 0 0 0 0 0 0 0 1 1]; % 7
+
+% support forces
+% s_x
+S_x = zeros(j, x);
+S_x(1, 1) = 1;
+
+% s_y
+S_y = zeros(j, x);
+S_y(1, 2) = 1;
+S_y(7, 3) = 1;
+
+% coordinates
+% x  1 2  3     4     5     6     7
+X = [0 9 7.59 17.89 17.89 25.62 30.04];
+
+% y  1 2  3     4    5   6   7
+Y = [0 0 9.48 13.03 1.5 8.41 0];
+
+% load matrix
+L = zeros(2*j, 1);
+L(j + 5, 1) = 30; % ounces
+
+% saving variables
+save("finalizingDesign3.mat", "j", "x", "M", "C", "S_x", "S_y", "X", "Y", "L");
