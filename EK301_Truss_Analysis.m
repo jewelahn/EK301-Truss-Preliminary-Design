@@ -20,7 +20,7 @@
 % 6. Write to output file
 
 %% Task 2: Loading the .mat file
-filename = "practiceTruss.mat"; %Change this filename to whichever truss we are analyzing right now
+filename = "finalizingDesign3.mat"; %Change this filename to whichever truss we are analyzing right now
 load(filename);
 
 %% Task 3: Constructing the matrices
@@ -66,14 +66,14 @@ for i = 1:M
     coords = find(C(:,i) == 1);
     dx = X(coords(2)) - X(coords(1));
     dy = Y(coords(2)) - Y(coords(1));
-    lengths(i) = sqrt(dx^2 + dy^2); % Same equation for findng r_1_2 in the e^ matrix
+    lengths(i) = sqrt(dx^2 + dy^2); % Same equation for finding r_1_2 in the e^ matrix
 end
 
 F_b = zeros(M,1);
 U_fit = 1.52;
 
 for i = 1:M
-    F_b(i) = 3391.3*(lengths(i)^-2.012);
+    F_b(i) = 3391.3*(lengths(i)^-2.012) + U_fit;
 end
 
 %% Task 5: Finding the critical member and Max Load W_max
