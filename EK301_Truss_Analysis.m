@@ -73,7 +73,7 @@ F_b = zeros(M,1);
 U_fit = 1.52;
 
 for i = 1:M
-    F_b(i) = 3391.3*(lengths(i)^-2.012) + U_fit;
+    F_b(i) = 3391.3*(lengths(i)^-2.012);
 end
 
 %% Task 5: Finding the critical member and Max Load W_max
