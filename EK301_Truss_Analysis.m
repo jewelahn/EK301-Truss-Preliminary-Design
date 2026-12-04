@@ -20,7 +20,7 @@
 % 6. Write to output file
 
 %% Task 2: Loading the .mat file
-filename = "finalizingDesign3.mat"; %Change this filename to whichever truss we are analyzing right now
+filename = "finalizingDesign4.mat"; %Change this filename to whichever truss we are analyzing right now
 load(filename);
 
 %% Task 3: Constructing the matrices
@@ -94,6 +94,10 @@ fprintf('Maximum supported weight: %.2f oz\n', W_max);
 fprintf('Critical member: %d\n', criticalMember);
 
 % Finding Uncertainty
+U_w = zeros(M,1);
+for i= 1:M
+    U_w(i) = U_fit / abs(R_m(i));
+end
 U_wmax = U_fit / abs(R_m(criticalMember));
 percent_Uncertain = (U_wmax / W_max) * 100;
 
